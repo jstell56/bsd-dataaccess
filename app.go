@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strconv"
 
 	"github.com/gorilla/mux"
 )
@@ -20,6 +21,8 @@ func (a *App) Run(addr string) {
 
 func (a *App) initializeRoutes() {
 	a.Router.HandleFunc("/players", a.getPlayers).Methods("GET")
+	a.Router.HandleFunc("/players/{id}", a.getPlayer).Methods("GET")
+	a.Router.HandleFunc("/batter/{id}", a.getBatterInfo).Methods("GET")
 }
 
 func (a *App) getPlayers(w http.ResponseWriter, r *http.Request) {
@@ -28,8 +31,35 @@ func (a *App) getPlayers(w http.ResponseWriter, r *http.Request) {
 		respondWithError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-
 	respondWithJSON(w, http.StatusOK, players)
+}
+
+func (a *App) getPlayer(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id, err := strconv.Atoi(vars["id"])
+	player, err := getPlayer(a.DB, id)
+	if err != nil {
+		respondWithError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if player == nil {
+		respondWithError(w, http.StatusNotFound, "Invalid Player ID")
+	}
+	respondWithJSON(w, http.StatusOK, player)
+}
+
+func (a *App) getBatterInfo(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id, err := strconv.Atoi(vars["id"])
+	batter, err := getBatterInfo(a.DB, id)
+	if err != nil {
+		respondWithError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if batter == nil {
+		respondWithError(w, http.StatusNotFound, "Invalid Player ID")
+	}
+	respondWithJSON(w, http.StatusOK, batter)
 }
 
 func (a *App) createDB() {

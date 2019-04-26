@@ -23,18 +23,6 @@ func homePage(w http.ResponseWriter, r *http.Request) {
 	fmt.Println("Endpoint Hit: homePage")
 }
 
-/* func handleRequests() {
-	//db, _ := createDB()
-
-	r := mux.NewRouter()
-	r.HandleFunc("/players", func(w http.ResponseWriter, r *http.Request) {
-		GetAllPlayers(w, r)
-	})
-	// r.HandleFunc("/players/{id}", GetSpecificPlayer)
-	// http.Handle("/", r)
-	http.ListenAndServe(":8080", r)
-} */
-
 func main() {
 	a := App{}
 	a.Router = mux.NewRouter()
@@ -43,23 +31,6 @@ func main() {
 	a.Run(":8080")
 
 }
-
-/* func (a *App) getPlayers(w http.ResponseWriter, r *http.Request) {
-
-	p := player{}
-	if players, err := p.getPlayers(a.DB); err != nil {
-		switch err {
-		case sql.ErrNoRows:
-			respondWithError(w, http.StatusNotFound, "Players not found")
-		default:
-			respondWithError(w, http.StatusInternalServerError, err.Error())
-		}
-		respondWithJSON(w, http.StatusOK, players)
-	}
-
-}
-*/
-// GetAllPlayers gets a list of all players
 
 func respondWithError(w http.ResponseWriter, code int, message string) {
 	respondWithJSON(w, code, map[string]string{"error": message})
