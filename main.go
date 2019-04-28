@@ -3,7 +3,6 @@ package main
 import (
 	"database/sql"
 	"encoding/json"
-	"fmt"
 	"net/http"
 
 	_ "github.com/denisenkom/go-mssqldb"
@@ -17,11 +16,6 @@ var port = 1433
 var user = "<DB_USER>"
 var password = "<DB_PASSWORD>"
 var database = "<DB_NAME>"
-
-func homePage(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintf(w, "Welcome to the HomePage!")
-	fmt.Println("Endpoint Hit: homePage")
-}
 
 func main() {
 	a := App{}
