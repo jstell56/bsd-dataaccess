@@ -11,7 +11,7 @@ import (
 
 var db *sql.DB
 
-var server = "0.0.0.0"
+var server = "0.0.0.0" //"35.225.205.60"
 var port = 22
 var user = "sa"
 var password = "Astros2019"

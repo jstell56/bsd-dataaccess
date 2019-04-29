@@ -1,0 +1,1 @@
+CMD go build go build  main.go app.go model.go
