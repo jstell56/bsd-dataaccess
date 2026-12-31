@@ -11,11 +11,11 @@ import (
 
 var db *sql.DB
 
-var server = "0.0.0.0" //"35.225.205.60"
-var port = 22
-var user = "sa"
-var password = "Astros2019"
-var database = "dev"
+var server = "<DB_HOST>"
+var port = 1433
+var user = "<DB_USER>"
+var password = "<DB_PASSWORD>"
+var database = "<DB_NAME>"
 
 func main() {
 	a := App{}
